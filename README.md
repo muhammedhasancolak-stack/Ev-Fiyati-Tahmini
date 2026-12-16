@@ -9,6 +9,12 @@ Konutun yapısal özellikleri, oda sayısı, kat durumu ve konum verilerinden sa
 
 **Sonuç:** Doğrusal Regresyon modeli test kümesinde **R² = 0.928**, **RMSE ≈ 21,070 USD** elde etti. Detaylar için [`reports/RAPOR.md`](reports/RAPOR.md) dosyasına bakın.
 
+## Sunum ve Demo Videosu
+
+- [Sunum (PowerPoint)](sunum/Ev_Fiyati_Tahmini_Sunum.pptx): 7 slayt, konuşma notlarıyla
+- [Sunum (PDF)](sunum/Ev_Fiyati_Tahmini_Sunum.pdf): tarayıcıda doğrudan görüntülenebilir
+- [Demo videosu](sunum/demo_video.mp4): sunum ve canlı sitede tahmin (54 sn)
+
 ## Klasör Yapısı
 
 ```
@@ -30,6 +36,7 @@ Ev-Fiyati-Tahmini/
 ├── web/                            # Web arayüzü (HTML, CSS, JS)
 ├── tests/test_api.py               # API ve web testleri
 ├── Dockerfile, render.yaml         # Yayınlama (deploy) dosyaları
+├── sunum/                          # Sunum (PPTX, PDF) ve demo videosu
 ├── PLAN.md                         # Proje planı
 ├── DEPLOY_PLAN.md                  # Web yayınlama planı
 └── requirements.txt
