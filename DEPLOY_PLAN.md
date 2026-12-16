@@ -66,7 +66,7 @@ Tarayıcı ──► https://ev-fiyati-tahmini.onrender.com
 - [x] GitHub Actions: her `push`'ta `pytest` çalışır.
 - [x] Web sayfası için test: `/` sayfası HTML döndürüyor mu, statik dosyalar erişilebilir mi.
 - [x] Temiz bir ortamda `requirements-web.txt` ile kurulum ve sunucu denendi; testler geçti.
-- [ ] Docker imajı derlemesi: Bulut oturumunda Docker Hub indirme sınırına (429) takıldı. Derlemeyi GitHub Actions her `push`'ta yapar; sonucu repodaki **Actions** sekmesinden kontrol edin.
+- [x] Docker imajı GitHub Actions üzerinde başarıyla derlendi (bulut oturumunda Docker Hub indirme sınırı nedeniyle yerelde derlenemedi).
 
 ## 3. Bilinen Kısıtlar
 
