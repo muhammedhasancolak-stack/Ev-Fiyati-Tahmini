@@ -5,6 +5,8 @@
 
 Konutun yapısal özellikleri, oda sayısı, kat durumu ve konum verilerinden satış fiyatını tahmin eden makine öğrenmesi projesi ve API.
 
+🌐 **Canlı site:** https://ev-fiyati-tahmini.onrender.com · **API dökümantasyonu:** https://ev-fiyati-tahmini.onrender.com/docs
+
 **Sonuç:** Doğrusal Regresyon modeli test kümesinde **R² = 0.928**, **RMSE ≈ 21,070 USD** elde etti. Detaylar için [`reports/RAPOR.md`](reports/RAPOR.md) dosyasına bakın.
 
 ## Klasör Yapısı

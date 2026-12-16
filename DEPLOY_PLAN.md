@@ -60,7 +60,7 @@ Tarayıcı ──► https://ev-fiyati-tahmini.onrender.com
 
 ### Aşama D — Yayınlama
 - [x] `render.yaml` (Render Blueprint): servis tanımı, ücretsiz plan, `healthCheckPath: /saglik`, otomatik deploy.
-- [ ] **Kullanıcı yapacak:** Render hesabı aç → *New → Blueprint* → bu repoyu seç → *Apply*. İlk kurulum yaklaşık 3–5 dakika sürer.
+- [x] Render Blueprint ile yayınlandı: https://ev-fiyati-tahmini.onrender.com. Adımlar: Render hesabı aç → *New → Blueprint* → bu repoyu seç → *Apply*. İlk kurulum yaklaşık 3–5 dakika sürer.
 
 ### Aşama E — Kalite
 - [x] GitHub Actions: her `push`'ta `pytest` çalışır.
