@@ -47,3 +47,21 @@ def test_gecersiz_mahalle_reddedilir():
 def test_eksik_zorunlu_alan_reddedilir():
     eksik = {k: v for k, v in ORNEK_EV.items() if k != "yasam_alani"}
     assert istemci.post("/tahmin", json=eksik).status_code == 422
+
+
+def test_ana_sayfa_html():
+    r = istemci.get("/")
+    assert r.status_code == 200 and "text/html" in r.headers["content-type"]
+    assert "Ev Fiyatı Tahmini" in r.text
+
+
+def test_statik_dosyalar_ve_grafikler():
+    assert istemci.get("/static/app.js").status_code == 200
+    assert istemci.get("/static/style.css").status_code == 200
+    assert istemci.get("/grafikler/01_fiyat_histogram.png").status_code == 200
+
+
+def test_model_bilgisi_karsilastirma_icerir():
+    veri = istemci.get("/model").json()
+    assert len(veri["karsilastirma"]) == 3
+    assert veri["model"] in [r["model"] for r in veri["karsilastirma"]]

@@ -25,8 +25,11 @@ Ev-Fiyati-Tahmini/
 │   └── api.py                      # Adım 5 (FastAPI)
 ├── models/en_iyi_model.joblib      # Kaydedilen en iyi model
 ├── reports/                        # Rapor, adım özetleri ve grafikler
-├── tests/test_api.py               # API testleri
+├── web/                            # Web arayüzü (HTML, CSS, JS)
+├── tests/test_api.py               # API ve web testleri
+├── Dockerfile, render.yaml         # Yayınlama (deploy) dosyaları
 ├── PLAN.md                         # Proje planı
+├── DEPLOY_PLAN.md                  # Web yayınlama planı
 └── requirements.txt
 ```
 
@@ -58,6 +61,28 @@ API testleri:
 ```bash
 pytest -q
 ```
+
+## Web Sitesi Olarak Yayınlama
+
+Proje tek bir Docker servisi olarak yayınlanır. Aynı adres hem web arayüzünü (`/`) hem de API'yi (`/tahmin`, `/docs`) sunar. Ayrıntılı plan için [`DEPLOY_PLAN.md`](DEPLOY_PLAN.md) dosyasına bakın.
+
+**Render.com ile (ücretsiz):**
+1. [render.com](https://render.com) adresinde GitHub hesabınla giriş yap.
+2. **New → Blueprint** seç ve bu repoyu bağla. Render, `render.yaml` dosyasını otomatik okur.
+3. **Apply**'a bas. Birkaç dakika içinde site `https://ev-fiyati-tahmini.onrender.com` benzeri bir adreste yayına girer.
+
+Bundan sonra `main` dalına yapılan her `push`, siteyi otomatik olarak günceller.
+
+Yerelde Docker ile denemek için:
+
+```bash
+docker build -t ev-fiyati .
+```
+```bash
+docker run -p 8000:8000 ev-fiyati
+```
+
+Ardından tarayıcıda `http://127.0.0.1:8000` adresini açın.
 
 ## Veri Seti
 

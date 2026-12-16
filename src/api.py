@@ -4,7 +4,8 @@ Ev özelliklerini JSON formatında alıp tahmini satış fiyatını döndüren s
 
 Çalıştırma (proje kök klasöründen):
     uvicorn src.api:app --reload
-Canlı demo / dökümantasyon:  http://127.0.0.1:8000/docs
+Web sitesi:        http://127.0.0.1:8000/
+API dökümantasyonu: http://127.0.0.1:8000/docs
 """
 import sys
 from pathlib import Path
@@ -15,21 +16,40 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import joblib
 import pandas as pd
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from ayarlar import EN_IYI_MODEL, TUM_OZELLIKLER
+from ayarlar import EN_IYI_MODEL, KOK, RAPOR_DIR, SEKIL_DIR, TUM_OZELLIKLER
 from ozellikler import ozellik_turet
 
 paket = joblib.load(EN_IYI_MODEL)
 MODEL = paket["model"]
 KATEGORILER = paket["kategoriler"]
+WEB_DIR = KOK / "web"
+
+
+def _karsilastirma_yukle() -> list[dict]:
+    """Adım 4'te üretilen model karşılaştırma tablosu (web sayfasında gösterilir)."""
+    yol = RAPOR_DIR / "degerlendirme_sonuclari.csv"
+    if not yol.exists():
+        return []
+    df = pd.read_csv(yol)
+    return [{"model": r["Model"], "test_r2": r["Test R2"], "test_rmse": r["Test RMSE"],
+             "cv_rmse": r["CV RMSE"]} for _, r in df.iterrows()]
+
+
+KARSILASTIRMA = _karsilastirma_yukle()
 
 app = FastAPI(
     title="Ev Fiyatı Tahmin API",
     description="Konutun yapısal özellikleri, oda sayısı, kat durumu ve konumundan "
                 "satış fiyatı (USD) tahmini. Veri: Ames Housing.",
-    version="1.0.0",
+    version="1.1.0",
 )
+app.mount("/static", StaticFiles(directory=WEB_DIR), name="static")
+if SEKIL_DIR.exists():
+    app.mount("/grafikler", StaticFiles(directory=SEKIL_DIR), name="grafikler")
 
 
 class EvOzellikleri(BaseModel):
@@ -78,8 +98,13 @@ def _kategori_kontrol(ev: EvOzellikleri):
             raise HTTPException(422, f"Geçersiz {alan}='{deger}'. Geçerli değerler: {KATEGORILER[alan]}")
 
 
-@app.get("/")
+@app.get("/", include_in_schema=False)
 def ana_sayfa():
+    return FileResponse(WEB_DIR / "index.html")
+
+
+@app.get("/api")
+def api_bilgisi():
     return {"mesaj": "Ev Fiyatı Tahmin API", "dokumantasyon": "/docs", "tahmin": "POST /tahmin"}
 
 
@@ -90,7 +115,8 @@ def saglik():
 
 @app.get("/model")
 def model_bilgisi():
-    return {"model": paket["model_adi"], "test_metrikleri": paket["metrikler"], "kategoriler": KATEGORILER}
+    return {"model": paket["model_adi"], "test_metrikleri": paket["metrikler"],
+            "kategoriler": KATEGORILER, "karsilastirma": KARSILASTIRMA}
 
 
 @app.post("/tahmin", response_model=Tahmin)
